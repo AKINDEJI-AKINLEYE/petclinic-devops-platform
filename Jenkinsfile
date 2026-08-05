@@ -15,9 +15,17 @@ pipeline {
             }
         }
 
+        stage('Build Application') {
+            steps {
+                dir('application/spring-petclinic') {
+                    sh 'mvn clean package'
+                }
+            }
+        }
+
         stage('Pipeline Test') {
             steps {
-                echo 'Jenkins is working successfully!'
+                echo 'PetClinic application built successfully!'
             }
         }
 
