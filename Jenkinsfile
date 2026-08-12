@@ -23,9 +23,15 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t petclinic:1.0 -f docker/Dockerfile .'
+            }
+        }
+
         stage('Pipeline Test') {
             steps {
-                echo 'PetClinic application built successfully!'
+                echo 'PetClinic application built and Docker image created successfully!'
             }
         }
 
