@@ -23,6 +23,16 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                dir('application/spring-petclinic') {
+                    withSonarQubeEnv('Petclinic-SonarQube') {
+                        sh 'mvn sonar:sonar'
+                    }
+                }
+            }
+        }
+
         stage('Docker Build') {
             steps {
                 sh 'docker build -t petclinic:1.0 -f docker/Dockerfile .'
@@ -31,7 +41,7 @@ pipeline {
 
         stage('Pipeline Test') {
             steps {
-                echo 'PetClinic application built and Docker image created successfully!'
+                echo 'PetClinic application built, SonarQube analysis completed, and Docker image created successfully!'
             }
         }
 
