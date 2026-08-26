@@ -27,7 +27,7 @@ pipeline {
             steps {
                 dir('application/spring-petclinic') {
                     withSonarQubeEnv('Petclinic-SonarQube') {
-                        sh 'mvn sonar:sonar'
+                       sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
                     }
                 }
             }
