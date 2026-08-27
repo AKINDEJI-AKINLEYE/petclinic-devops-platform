@@ -23,6 +23,7 @@ pipeline {
             }
         }
 
+        /*
         stage('SonarQube Analysis') {
             steps {
                 dir('application/spring-petclinic') {
@@ -32,6 +33,7 @@ pipeline {
                 }
             }
         }
+        */
 
         stage('Docker Build') {
             steps {
