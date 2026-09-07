@@ -43,7 +43,7 @@ pipeline {
 
         stage('Pipeline Test') {
             steps {
-                echo 'PetClinic application built, SonarQube analysis completed, and Docker image created successfully!'
+                echo 'PetClinic application built and Docker image created successfully!'
             }
         }
 

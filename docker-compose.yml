@@ -6,10 +6,10 @@ services:
     restart: always
 
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: petclinic
-      MYSQL_USER: petclinic
-      MYSQL_PASSWORD: petclinicpassword
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
 
     expose:
       - "3306"
@@ -36,8 +36,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: mysql
       MYSQL_URL: jdbc:mysql://mysql:3306/petclinic
-      MYSQL_USER: petclinic
-      MYSQL_PASS: petclinicpassword
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASS: ${MYSQL_PASSWORD}
 
 
   nginx:
@@ -86,8 +86,8 @@ services:
 
     environment:
       SONAR_JDBC_URL: jdbc:postgresql://sonarqube-db:5432/sonarqube
-      SONAR_JDBC_USERNAME: sonar
-      SONAR_JDBC_PASSWORD: sonarpassword
+      SONAR_JDBC_USERNAME: ${SONAR_DB_USER}
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD}
 
 
   sonarqube-db:
@@ -97,8 +97,8 @@ services:
 
     environment:
       POSTGRES_DB: sonarqube
-      POSTGRES_USER: sonar
-      POSTGRES_PASSWORD: sonarpassword
+      POSTGRES_USER: ${SONAR_DB_USER}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD}
 
     volumes:
       - sonarqube-db-data:/var/lib/postgresql/data
